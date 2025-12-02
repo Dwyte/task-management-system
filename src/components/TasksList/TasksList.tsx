@@ -1,11 +1,10 @@
 import { Card, ListGroup, Stack } from "react-bootstrap";
 import { TaskItem } from "./TaskItem";
+import { useTasks } from "../../contexts/TasksContext";
 
-interface Props {
-  tasks: Task[];
-}
+export function TasksList() {
+  const { tasks } = useTasks();
 
-export function TasksList({ tasks }: Props) {
   const pendingTasks = tasks.filter((task) => task.status === "pending");
   const completedTasks = tasks.filter((task) => task.status === "completed");
 

@@ -1,20 +1,16 @@
-import { useState } from "react";
 import { NewTaskForm } from "./components/NewTaskForm";
 import { TasksList } from "./components/TasksList";
 import { Stack } from "react-bootstrap";
+import { TasksContextProvider } from "./contexts/TasksContext";
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-
-  const handleAddNewTask = (task: Task) => {
-    setTasks([...tasks, task]);
-  };
-
   return (
-    <Stack gap={5}>
-      <NewTaskForm onAddNewTask={handleAddNewTask} />
-      <TasksList tasks={tasks} />
-    </Stack>
+    <TasksContextProvider>
+      <Stack gap={5}>
+        <NewTaskForm />
+        <TasksList />
+      </Stack>
+    </TasksContextProvider>
   );
 }
 

@@ -1,18 +1,16 @@
 import { useState, type FormEvent } from "react";
 import { Card, Form, Button } from "react-bootstrap";
+import { useTasks } from "../../contexts/TasksContext";
 
-interface Props {
-  onAddNewTask: (task: Task) => void;
-}
-
-export function NewTaskForm({ onAddNewTask }: Props) {
+export function NewTaskForm() {
   const [newTask, setNewTask] = useState("");
+  const { onCreateTask } = useTasks();
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
 
     if (newTask.trim() !== "") {
-      onAddNewTask({
+      onCreateTask({
         id: window.crypto.randomUUID(),
         title: newTask,
         status: "pending",
