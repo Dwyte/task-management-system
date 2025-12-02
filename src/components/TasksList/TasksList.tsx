@@ -28,7 +28,7 @@ export function TasksList({ tasks }: Props) {
       <Card>
         <Card.Header>Completed Tasks</Card.Header>
         <ListGroup variant="flush">
-          {pendingTasks.length === 0 && (
+          {completedTasks.length === 0 && (
             <ListGroup.Item>
               Nothing here yet. Let's get to work! 💪
             </ListGroup.Item>
