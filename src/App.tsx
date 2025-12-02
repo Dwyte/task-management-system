@@ -6,9 +6,11 @@ import { TasksContextProvider } from "./contexts/TasksContext";
 function App() {
   return (
     <TasksContextProvider>
-      <Stack gap={5}>
-        <NewTaskForm />
-        <TasksList />
+      <Stack direction="horizontal" className="root">
+        <Stack gap={5} className="main">
+          <NewTaskForm />
+          <TasksList />
+        </Stack>
       </Stack>
     </TasksContextProvider>
   );

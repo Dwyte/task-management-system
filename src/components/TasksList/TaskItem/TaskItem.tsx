@@ -13,7 +13,7 @@ function TaskItemDefaultState({ task, onEdit }: DefaultStateProps) {
   const { onCompleteTask, onDeleteTask } = useTasks();
 
   return (
-    <Stack direction="horizontal" gap={3}>
+    <Stack direction="horizontal" gap={2}>
       <div
         style={{
           textDecoration: task.status === "completed" ? "line-through" : "none",
@@ -57,7 +57,7 @@ function TaskItemEditingState({ task, onEditingComplete }: EditingStateProps) {
 
   return (
     <Form onSubmit={handleSubmit}>
-      <Stack direction="horizontal" gap={3}>
+      <Stack direction="horizontal" gap={2}>
         <Form.Control
           className="me-auto"
           placeholder="Add your item here..."
