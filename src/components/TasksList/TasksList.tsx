@@ -1,4 +1,5 @@
 import { Card, ListGroup, Stack } from "react-bootstrap";
+import { TaskItem } from "./TaskItem";
 
 interface Props {
   tasks: Task[];
@@ -20,7 +21,9 @@ export function TasksList({ tasks }: Props) {
           )}
 
           {pendingTasks.map((task) => (
-            <ListGroup.Item key={task.id}>{task.title}</ListGroup.Item>
+            <ListGroup.Item key={task.id}>
+              <TaskItem task={task} />
+            </ListGroup.Item>
           ))}
         </ListGroup>
       </Card>
@@ -35,7 +38,9 @@ export function TasksList({ tasks }: Props) {
           )}
 
           {completedTasks.map((task) => (
-            <ListGroup.Item key={task.id}>{task.title}</ListGroup.Item>
+            <ListGroup.Item key={task.id}>
+              <TaskItem task={task} />
+            </ListGroup.Item>
           ))}
         </ListGroup>
       </Card>
